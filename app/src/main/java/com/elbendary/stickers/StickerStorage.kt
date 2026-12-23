@@ -17,8 +17,6 @@ class StickerStorage(private val context: Context) {
     private val indexFile: File
         get() = File(packDir, "index.json")
 
-    fun getPackDir(): File = packDir
-
     fun listStickers(): MutableList<StickerItem> {
         if (!indexFile.exists()) return mutableListOf()
         return try {
