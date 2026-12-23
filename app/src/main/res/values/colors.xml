@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_cream">#FFF8EE</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="ink_dark">#1F1D1A</color>
+    <color name="ink_muted">#666057</color>
+    <color name="accent_coral">#FF5C35</color>
+    <color name="accent_sun">#FFD23F</color>
+    <color name="whatsapp_green">#25D366</color>
+</resources>

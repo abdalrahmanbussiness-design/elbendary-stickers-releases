@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ElBendaryStickers" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/accent_coral</item>
+        <item name="colorSecondary">@color/accent_sun</item>
+        <item name="android:windowBackground">@color/bg_cream</item>
+        <item name="android:statusBarColor">@color/bg_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
