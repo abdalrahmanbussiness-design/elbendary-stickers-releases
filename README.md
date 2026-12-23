@@ -2,11 +2,9 @@
 
 تطبيق أندرويد بـ **Kotlin + Material 3** متوافق مع مواصفات واتساب الرسمية (`512×512 WebP` أقل من `100 KB` + أيقونة `96×96`).
 
-## إزاي تطلّع ملف APK تلقائي من GitHub Actions؟
-1. اعمل **Repository جديد** على GitHub (مثلاً `ElBendaryStickers`).
-2. ارفع محتويات الفولدر ده كله (تأكد إن مجلد `.github/workflows/build.yml` اترفع!).
-3. ادخل على تبويب **Actions** في GitHub، وهتلاقيه بدأ يبني التطبيق أوتوماتيك.
-4. لما يخلّص (علامة خضراء ✅)، اضغط على الـ Run وهتلاقي تحت **Artifacts** ملف **`ElBendary-Stickers-APK`** — حمّله وفك الضغط عنه وثبّت **`app-debug.apk`** على موبايلك!
+## إزاي تجيب ملف APK؟
+- الـAPK الجاهز بيتنزّل من صفحة **Releases** في الريبو (`elbendary-stickers-1.0.0.apk`).
+- لو عايز تبنيه بنفسك: `gradle assembleRelease` مع متغيرات `KEYSTORE_PATH` و`KEYSTORE_PASSWORD` و`KEY_ALIAS` و`KEY_PASSWORD`.
 
 ## المميزات الحالية:
 - اختيار صورة من المعرض وقصّها أوتوماتيك لمقاس واتساب الرسمي `512×512`.
