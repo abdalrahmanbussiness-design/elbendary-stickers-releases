@@ -94,14 +94,14 @@ class MainActivity : AppCompatActivity() {
         storage = StickerStorage(this)
         adapter = StickerAdapter(
             storage = storage,
-            onDelete = delete@{ item ->
-                val pid = currentPack?.id ?: return@delete
+            onDelete = { item ->
+                val pid = currentPack?.id ?: return@StickerAdapter
                 storage.deleteSticker(pid, item)
                 refreshPackList()
             },
-            onAudioTap = audioTap@{ item ->
-                val pid = currentPack?.id ?: return@audioTap
-                val af = item.audioFileName ?: return@audioTap
+            onAudioTap = { item ->
+                val pid = currentPack?.id ?: return@StickerAdapter
+                val af = item.audioFileName ?: return@StickerAdapter
                 val file = storage.getFile(pid, af)
                 if (file.exists()) showAudioActionsDialog(file)
             }
@@ -488,9 +488,8 @@ class MainActivity : AppCompatActivity() {
             try {
                 val dir = File(filesDir, "audio").apply { mkdirs() }
                 val file = File(dir, "voice_${System.currentTimeMillis()}.m4a")
-                @Suppress("DEPRECATION")
                 val rec = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) MediaRecorder(this)
-                else MediaRecorder()
+                else @Suppress("DEPRECATION") MediaRecorder()
                 rec.setAudioSource(MediaRecorder.AudioSource.MIC)
                 rec.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
                 rec.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
