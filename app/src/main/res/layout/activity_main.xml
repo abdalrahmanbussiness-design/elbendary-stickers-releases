@@ -18,7 +18,7 @@
             android:background="@color/accent_sun"
             android:paddingHorizontal="12dp"
             android:paddingVertical="4dp"
-            android:text="استوديو واتساب السريع"
+            android:text="نسخة البنداري الكاملة"
             android:textColor="@color/ink_dark"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -36,15 +36,40 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="اصنع ستيكرات 512×512 WebP، ضيف كلام ميمز أو صوت، وابعتها لواتساب بضغطة واحدة."
+            android:text="هات فيديو من لينك سوشيال أو من موبايلك، قصّ البداية والنهاية مع صوته، واضغط حفظ!"
             android:textColor="@color/ink_muted"
             android:textSize="13sp" />
 
-        <!-- Editor Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Spinner
+                android:id="@+id/spinnerPacks"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF"
+                android:paddingHorizontal="10dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNewPack"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_marginStart="8dp"
+                android:text="+ باك"
+                android:textStyle="bold"
+                app:backgroundTint="@color/ink_dark"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
+
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             app:cardBackgroundColor="@color/card_white"
             app:cardCornerRadius="20dp"
             app:strokeColor="@color/ink_dark"
@@ -58,18 +83,91 @@
 
                 <ImageView
                     android:id="@+id/previewImage"
-                    android:layout_width="220dp"
-                    android:layout_height="220dp"
+                    android:layout_width="210dp"
+                    android:layout_height="210dp"
                     android:layout_gravity="center_horizontal"
                     android:background="#F4EFE6"
                     android:padding="8dp"
                     android:scaleType="fitCenter"
                     android:contentDescription="معاينة الستيكر" />
 
+                <CheckBox
+                    android:id="@+id/chkWhiteBorder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="4dp"
+                    android:text="إطار أبيض حوالين الستيكر ✨"
+                    android:textColor="@color/ink_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/videoScrubContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/txtVideoTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="الفريم: 0.0 ث | قص الصوت: 0.0 - 5.0 ث"
+                        android:textColor="@color/ink_dark"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="بداية اللقطة / الفريم"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <SeekBar
+                        android:id="@+id/seekStart"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="نهاية قص الصوت"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <SeekBar
+                        android:id="@+id/seekEnd"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:progress="40" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReExtractAudio"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="4dp"
+                        android:text="قص واستخراج الصوت من الفترة المحددة ✂️"
+                        android:textColor="@color/ink_dark"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="10dp"
+                        app:strokeColor="@color/ink_dark"
+                        app:strokeWidth="1.5dp" />
+                </LinearLayout>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
                     android:orientation="horizontal">
 
                     <com.google.android.material.button.MaterialButton
@@ -78,10 +176,71 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:text="اختار صورة 🖼️"
+                        android:text="صورة 🖼️"
                         android:textStyle="bold"
                         app:backgroundTint="@color/accent_coral"
                         app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPickVideo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="فيديو 🎬"
+                        android:textStyle="bold"
+                        app:backgroundTint="#2563EB"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFetchLink"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="هات من لينك سوشيال 🔗"
+                        android:textStyle="bold"
+                        app:backgroundTint="#7C3AED"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnServerSettings"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚙️"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/ink_dark"
+                        app:strokeWidth="2dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPickAudio"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="صوت من الجهاز 🎵"
+                        android:textColor="@color/ink_dark"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/ink_dark"
+                        app:strokeWidth="2dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRecordVoice"
@@ -92,21 +251,40 @@
                         android:layout_weight="1"
                         android:text="سجّل صوت 🎙️"
                         android:textColor="@color/ink_dark"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         app:cornerRadius="12dp"
                         app:strokeColor="@color/ink_dark"
                         app:strokeWidth="2dp" />
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/txtAudioStatus"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:gravity="center"
-                    android:text="الصوت: اختياري (للمشاركة مع الستيكر)"
-                    android:textColor="@color/ink_muted"
-                    android:textSize="12sp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtAudioStatus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="الصوت: مفيش صوت مرفق حالياً"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPreviewAudio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="▶️ اسمع"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        app:backgroundTint="@color/accent_sun"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
 
                 <EditText
                     android:id="@+id/inputTopText"
@@ -133,8 +311,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="12dp"
-                    android:text="احفظ في الباك ✅"
-                    android:textSize="15sp"
+                    android:text="احفظ الستيكر + الصوت في الباك ✅"
+                    android:textSize="14sp"
                     android:textStyle="bold"
                     app:backgroundTint="@color/ink_dark"
                     app:cornerRadius="14dp" />
@@ -142,7 +320,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Pack section -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -155,7 +332,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="باك البنداري (0 / 30)"
+                android:text="الباك (0 / 30)"
                 android:textColor="@color/ink_dark"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -163,9 +340,9 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="الحد الأدنى 3"
+                android:text="دوس 🔊 لسماع/مشاركة الصوت"
                 android:textColor="@color/ink_muted"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
