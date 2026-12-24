@@ -23,8 +23,8 @@ android {
         applicationId = "com.elbendary.stickers"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         val contentProviderAuthority = "$applicationId.stickercontentprovider"
         manifestPlaceholders["contentProviderAuthority"] = contentProviderAuthority
