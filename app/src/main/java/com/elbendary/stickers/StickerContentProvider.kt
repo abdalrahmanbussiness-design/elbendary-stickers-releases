@@ -55,13 +55,14 @@ class StickerContentProvider : ContentProvider() {
         sortOrder: String?
     ): Cursor? {
         return when (matcher.match(uri)) {
-            METADATA, METADATA_SINGLE -> buildMetadataCursor()
-            STICKERS -> buildStickersCursor()
+            METADATA -> buildMetadataCursor(null)
+            METADATA_SINGLE -> buildMetadataCursor(uri.lastPathSegment)
+            STICKERS -> buildStickersCursor(uri.lastPathSegment)
             else -> null
         }
     }
 
-    private fun buildMetadataCursor(): Cursor {
+    private fun buildMetadataCursor(onlyPackId: String?): Cursor {
         val cols = arrayOf(
             STICKER_PACK_IDENTIFIER_IN_QUERY,
             STICKER_PACK_NAME_IN_QUERY,
@@ -78,39 +79,42 @@ class StickerContentProvider : ContentProvider() {
             ANIMATED_STICKER_PACK
         )
         val cursor = MatrixCursor(cols)
-        cursor.addRow(
-            arrayOf<Any>(
-                PackMeta.IDENTIFIER,
-                PackMeta.NAME,
-                PackMeta.PUBLISHER,
-                PackMeta.TRAY_ICON_FILE,
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                storage.getVersion().toString(),
-                1,
-                0
+        val packs = storage.listPacks().filter { onlyPackId == null || it.id == onlyPackId }
+        packs.forEach { pack ->
+            cursor.addRow(
+                arrayOf<Any>(
+                    pack.id,
+                    pack.name,
+                    pack.publisher,
+                    pack.trayIconFile,
+                    "", "", "", "", "", "",
+                    storage.getVersion(pack.id).toString(),
+                    1,
+                    0
+                )
             )
-        )
+        }
         return cursor
     }
 
-    private fun buildStickersCursor(): Cursor {
+    private fun buildStickersCursor(packId: String?): Cursor {
         val cols = arrayOf(STICKER_FILE_NAME_IN_QUERY, STICKER_FILE_EMOJI_IN_QUERY)
         val cursor = MatrixCursor(cols)
-        storage.listStickers().forEach { item ->
-            cursor.addRow(arrayOf<Any>(item.fileName, item.emojis.joinToString(",")))
+        if (packId != null) {
+            storage.listStickers(packId).forEach { item ->
+                cursor.addRow(arrayOf<Any>(item.fileName, item.emojis.joinToString(",")))
+            }
         }
         return cursor
     }
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
         if (matcher.match(uri) != STICKERS_ASSET) return null
-        val fileName = uri.lastPathSegment ?: return null
-        val file = storage.getStickerFile(fileName)
+        val segs = uri.pathSegments
+        if (segs.size < 3) return null
+        val packId = segs[segs.size - 2]
+        val fileName = segs[segs.size - 1]
+        val file = storage.getFile(packId, fileName)
         if (!file.exists()) return null
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
     }
