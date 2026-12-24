@@ -38,18 +38,16 @@ object AudioExtractor {
                     break
                 }
             }
-            if (audioTrackIndex == -1) return null
-            val audioFormat = format ?: return null
+            if (audioTrackIndex == -1 || format == null) return null
 
             extractor.selectTrack(audioTrackIndex)
             val startUs = safeStartMs * 1000L
             val endUs = safeEndMs * 1000L
             extractor.seekTo(startUs, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
 
-            val mux = MediaMuxer(outFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-            muxer = mux
-            val writeTrack = mux.addTrack(audioFormat)
-            mux.start()
+            muxer = MediaMuxer(outFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+            val writeTrack = muxer.addTrack(format)
+            muxer.start()
 
             val buffer = ByteBuffer.allocate(256 * 1024)
             val info = MediaCodec.BufferInfo()
@@ -64,12 +62,12 @@ object AudioExtractor {
                 if (baseTimeUs < 0L) baseTimeUs = sampleTime
                 info.presentationTimeUs = (sampleTime - baseTimeUs).coerceAtLeast(0L)
                 info.flags = extractor.sampleFlags
-                mux.writeSampleData(writeTrack, buffer, info)
+                muxer.writeSampleData(writeTrack, buffer, info)
                 extractor.advance()
             }
 
-            mux.stop()
-            mux.release()
+            muxer.stop()
+            muxer.release()
             muxer = null
             if (outFile.exists() && outFile.length() > 0L) outFile else null
         } catch (e: Exception) {
